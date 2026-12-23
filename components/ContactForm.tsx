@@ -1,6 +1,6 @@
 "use client";
 import { FormEvent, useState } from "react";
-export default function ContactForm({ enabled }: { enabled: boolean }) {
+export default function ContactForm() {
   const [mode, setMode] = useState<"email" | "call">("email"),
     [status, setStatus] = useState(""),
     [busy, setBusy] = useState(false);
@@ -40,8 +40,8 @@ export default function ContactForm({ enabled }: { enabled: boolean }) {
     }
   }
   return (
-    <form className="contact-form" onSubmit={send}>
-      <fieldset className="contact-mode">
+    <form className="form" onSubmit={send}>
+      <fieldset className="mode">
         <legend>Get in touch</legend>
         <div>
           {(["email", "call"] as const).map((value) => (
@@ -59,7 +59,7 @@ export default function ContactForm({ enabled }: { enabled: boolean }) {
           ))}
         </div>
       </fieldset>
-      <div className="contact-fields">
+      <div className="fields">
         <label>
           Your name
           <input name="name" autoComplete="name" required maxLength={100} />
@@ -75,7 +75,7 @@ export default function ContactForm({ enabled }: { enabled: boolean }) {
           />
         </label>
         {mode === "call" && (
-          <label className="form-wide">
+          <label className="wide">
             Your phone number
             <input
               name="phone"
@@ -87,43 +87,37 @@ export default function ContactForm({ enabled }: { enabled: boolean }) {
             />
           </label>
         )}
-        <label className="form-wide">
+        <label className="wide">
           {mode === "call"
             ? "What would you like to discuss? Include a good time to call."
             : "Your message"}
           <textarea name="message" rows={4} required maxLength={3000} />
         </label>
       </div>
-      <div className="form-honeypot" aria-hidden="true">
+      <div className="trap" aria-hidden="true">
         <label>
           Website
           <input name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
       {mode === "call" && (
-        <label className="callback-consent">
+        <label className="consent">
           <input name="consent" type="checkbox" required />
           You can call me about this request.
         </label>
       )}
-      {!enabled && (
-        <p className="form-notice">
-          The form is being connected. In the meantime, you can reach me on
-          LinkedIn.
-        </p>
-      )}
       <button
-        className="button primary"
+        className="button main"
         type="submit"
-        disabled={busy || !enabled}
+        disabled={busy}
       >
         {busy
           ? "Sending…"
           : mode === "call"
-            ? "Request a callback ↗"
-            : "Send message ↗"}
+            ? "Request a callback"
+            : "Send message"}
       </button>
-      <p className="form-status" role="status" aria-live="polite">
+      <p className="status" role="status" aria-live="polite">
         {status}
       </p>
     </form>

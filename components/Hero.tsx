@@ -1,32 +1,20 @@
-import PointCloudBrain from "./PointCloudBrain";
-
 export default function Hero() {
   return (
-    <section className="opening" id="home" aria-labelledby="hero-title">
-      <div className="opening-copy">
-        <h1 id="hero-title">Intelligence, engineered for the real world.</h1>
-        <p className="opening-lead">
-          I build the systems around the model: retrieval, agents, evaluation,
-          and infrastructure, connected with care and built to ship.
+    <section id="home" className="stage hero" data-shape="brain" data-side="right" aria-labelledby="hero-title">
+      <div className="pin">
+        <h1 id="hero-title">Craig Lionel Roberts</h1>
+        <p className="lead">
+          I build the systems around the model: retrieval, agents, evaluation, and infrastructure.
         </p>
-        <div className="opening-actions">
-          <a className="button primary" href="#projects">
+        <div className="actions">
+          <a className="button main" href="#work">
             See the projects
           </a>
-          <a
-            className="button quiet"
-            href="/Craig_Roberts.pdf"
-            target="_blank"
-            rel="noreferrer"
-          >
+          <a className="button" href="/Craig_Roberts.pdf" target="_blank" rel="noreferrer">
             Read my résumé
           </a>
         </div>
-        <p className="opening-facts">
-          MS in AI, Northeastern University, 2026. Based in Boston.
-        </p>
       </div>
-      <PointCloudBrain />
     </section>
   );
 }

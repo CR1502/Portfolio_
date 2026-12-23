@@ -1,34 +1,34 @@
-import WebGLLiquid from "@/components/WebGLLiquid";
-import MotionEffects from "@/components/MotionEffects";
-import Nav from "@/components/Nav";
-import About from "@/components/About";
-import Hero from "@/components/Hero";
-import Experience from "@/components/Experience";
-import Projects from "@/components/Projects";
+import Contact from "@/components/Contact";
 import Education from "@/components/Education";
-import Skills from "@/components/Skills";
-import Connect from "@/components/Connect";
+import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import Hero from "@/components/Hero";
+import Notes from "@/components/Notes";
+import Particles from "@/components/Particles";
+import Projects from "@/components/Projects";
+import Tools from "@/components/Tools";
 
 export default function Home() {
   return (
     <>
-      <WebGLLiquid speed={1} grain={0.05} renderScale={1} />
-      <MotionEffects />
-      <Nav />
-      <a className="skip-link" href="#main">
+      <Particles />
+      <a className="skip" href="#main">
         Skip to content
       </a>
+      <Header />
       <main id="main">
         <Hero />
-        <About />
-        <Experience />
         <Projects />
-        <Education />
-        <Skills />
-        <Connect />
+        <div data-shape="field" data-side="center">
+          <Experience />
+          <Education />
+          <Tools />
+        </div>
+        <Contact />
       </main>
       <Footer />
+      <Notes />
     </>
   );
 }

@@ -4,11 +4,11 @@
  * The OS `prefers-reduced-motion` setting is the default, but a visitor can
  * override it with the on-page toggle — the common case being a Windows laptop
  * where "Animation effects" is off by default, which Chrome reports as
- * `prefers-reduced-motion: reduce` and which would otherwise freeze every scene.
+ * `prefers-reduced-motion: reduce` and which would otherwise hold every shape still.
  *
  * The decision is mirrored onto `<html data-motion="full|reduce">` (set before
  * paint by an inline script in the layout, kept in sync here) so CSS keys off
- * the same truth the JavaScript scenes do.
+ * the same truth the particles do.
  */
 
 export type MotionOverride = "on" | "off" | null;
@@ -31,7 +31,7 @@ function osReducedMotion(): boolean {
   );
 }
 
-/** The effective decision every surface — JS and CSS — must honour. */
+/** The effective decision every surface, JS and CSS, must honour. */
 export function isReducedMotion(): boolean {
   const override = getMotionOverride();
   if (override === "on") return false;
@@ -49,8 +49,7 @@ function reflect(): void {
 
 /**
  * Persist an explicit choice and reload. A reload is the simplest correct way
- * to re-initialise every WebGL scene, Lenis/GSAP timeline and reveal observer,
- * which each decide once at mount whether to run at all.
+ * to start the particles again, which decide once at mount whether to move.
  */
 export function setMotionOverride(override: MotionOverride): void {
   try {
@@ -80,40 +79,4 @@ export function initMotionSync(): () => void {
   };
   mql.addEventListener("change", apply);
   return () => mql?.removeEventListener("change", apply);
-}
-
-type ChangeCallback = (event: MediaQueryListEvent) => void;
-
-/**
- * A `MediaQueryList`-compatible view of the effective decision, so existing call
- * sites that did `matchMedia("(prefers-reduced-motion: reduce)")` only swap the
- * constructor: `.matches` and `addEventListener("change", …)` keep working, but
- * now reflect the override as well as the OS. Explicit overrides reload the page,
- * so the "change" event only needs to relay live OS changes.
- */
-export function reducedMotion() {
-  let osMql: MediaQueryList | null = null;
-  try {
-    osMql = matchMedia("(prefers-reduced-motion: reduce)");
-  } catch {
-    /* non-browser / unsupported */
-  }
-  const wrappers = new WeakMap<ChangeCallback, () => void>();
-  return {
-    get matches() {
-      return isReducedMotion();
-    },
-    addEventListener(_type: "change", callback: ChangeCallback) {
-      const wrapped = () =>
-        callback({ matches: isReducedMotion() } as MediaQueryListEvent);
-      wrappers.set(callback, wrapped);
-      osMql?.addEventListener("change", wrapped);
-    },
-    removeEventListener(_type: "change", callback: ChangeCallback) {
-      const wrapped = wrappers.get(callback);
-      if (!wrapped) return;
-      osMql?.removeEventListener("change", wrapped);
-      wrappers.delete(callback);
-    },
-  };
 }

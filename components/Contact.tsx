@@ -6,25 +6,16 @@ const links = [
   { label: "Résumé", detail: "One page, PDF", href: "/Craig_Roberts.pdf" },
 ];
 
-export default function Connect() {
+export default function Contact() {
   // Without an endpoint the form cannot send, so the direct links take its place.
   const formReady = Boolean(process.env.CONTACT_FORM_ENDPOINT);
   return (
-    <section
-      id="connect"
-      className="section panel connect"
-      aria-labelledby="connect-title"
-    >
-      <div>
-        <h2 id="connect-title" className="sec-title">
-          Say hello
-        </h2>
-        <p className="connect-lead">
-          For AI engineering roles, project questions, or a conversation about
-          building something together.
-        </p>
-      </div>
-      <ul className="connect-links">
+    <section id="contact" className="contact" data-shape="brain" data-side="right" aria-labelledby="contact-title">
+      <h2 id="contact-title">Say hello</h2>
+      <p className="lead">
+        For AI engineering roles, project questions, or a conversation about building something together.
+      </p>
+      <ul className="ways">
         {links.map((link) => (
           <li key={link.label}>
             <a href={link.href} target="_blank" rel="noreferrer">
@@ -34,7 +25,7 @@ export default function Connect() {
           </li>
         ))}
       </ul>
-      {formReady && <ContactForm enabled />}
+      {formReady && <ContactForm />}
     </section>
   );
 }

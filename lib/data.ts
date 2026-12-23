@@ -12,6 +12,13 @@ export interface Project {
   model?: string;
   /** Headline result for the project index; falls back to the first metric. */
   result?: string;
+  /** What it does and how it did, for the projects that get a screen of their own. */
+  line?: string;
+  fact?: string;
+  /** What to call the demo, when there is more to say than "live demo". */
+  demoLabel?: string;
+  /** A real screen or figure from the project, shown in its notes. */
+  image?: { src: string; width: number; height: number; alt: string };
 }
 
 export interface SkillGroup {
@@ -43,6 +50,10 @@ export const projects: Project[] = [
     name: "Groundwork",
     sub: "Every sentence, checked against its source.",
     date: "Nov – Dec 2026",
+    line: "Every sentence in an AI-written clinical note, traced back to its source. The orange one has none.",
+    fact: "310 of 400 test notes came back fully correct.",
+    demoLabel: "Try the live demo",
+    image: { src: "/projects/groundwork.jpg", width: 1200, height: 1062, alt: "The Groundwork app checking a short clinical note: three claims, each marked as supported by the source." },
     desc: "A local, fine-tuned small language model that checks whether an AI-written clinical note is supported by its source. Gemma 4 12B (via Ollama) drafts a note from a synthetic patient history, and a LoRA-fine-tuned Qwen3-1.7B verifier labels each sentence as supported, contradicted, or unsupported. A synthetic data generator produced 4,400 notes from 1,100 patient histories, with patient-disjoint train/test splits. Deployed via FastAPI (local Mac/MLX) and Modal (cloud GPU), with SHA-256 weight checks, rate limiting, and output schema validation. Supports TXT, DOCX, and PDF import.",
     tags: [
       "Python",
@@ -69,6 +80,9 @@ export const projects: Project[] = [
     name: "PipeDream",
     sub: "A world model that dreams Flappy Bird. Built with Jason Zou.",
     date: "Dec 2026",
+    line: "A world model that dreams Flappy Bird. The frames in this wall came out of the network, not the game.",
+    fact: "Built with Jason Zou.",
+    demoLabel: "Watch it dream",
     desc: "Rebuilds the vision (conv VAE) and memory (MDN-RNN) components of World Models for Flappy Bird, with no controller. The pipeline has 5 stages: data collection, a 1.8M-parameter VAE compressing 64×64 frames 384× into 32-D latents, latent encoding, a 381K-parameter MDN-RNN, and temperature-controlled dream generation. An interactive demo site pairs a clickable model diagram with all 9 dreams playing in sync. Built with Jason Zou for CS 7150 Deep Learning at Northeastern.",
     tags: [
       "Python",
@@ -92,6 +106,8 @@ export const projects: Project[] = [
     name: "LensRAG",
     sub: "Text finds images. Images find text.",
     date: "Oct – Nov 2026",
+    line: "Describe a picture and it finds the picture. Show it a picture and it finds the words.",
+    fact: "The right match was in the top 10 for 76% of 100 test searches.",
     desc: "Engineered a multimodal retrieval system indexing 2,000 images and 9,900 captions using CLIP embeddings and a persistent ChromaDB store, enabling text-to-image and image-to-text search. Evaluated retrieval across 100 held-out queries on a fixed Flickr8k subset, achieving 40% recall@1, 64% recall@5, and 76% recall@10. Diagnosed retrieval limitations through visual analysis of 12 failure cases, identifying action, context, and spatial-relationship confusion while distinguishing plausible alternate matches from genuine semantic errors.",
     tags: ["Python", "CLIP", "ChromaDB", "PyTorch"],
     gh: "https://github.com/CR1502/LensRAG",
@@ -107,6 +123,8 @@ export const projects: Project[] = [
     name: "AgentForge",
     sub: "Multi-agent routing that doesn’t drop the thread.",
     date: "Oct – Nov 2026",
+    line: "One router, three specialists, and memory that survives a restart.",
+    fact: "22 of 22 test requests went to the right agent.",
     desc: "A stateful multi-agent LLM workflow in LangGraph with an LLM classifier router, three specialist agents, and conditional routing. A SqliteSaver checkpointer persists cross-turn memory across process restarts, while real tool-calling (calculator, unit converter) runs through a ToolNode loop and a RAG step retrieves from a persistent Chroma vector store with local embeddings. Runs fully locally on Ollama with zero API keys and pinned dependencies — one command regenerates every reported metric from live model runs.",
     tags: ["LangGraph", "LangChain", "Chroma", "RAG", "Ollama", "Multi-Agent"],
     gh: "https://github.com/CR1502/AgentForge",
@@ -122,6 +140,9 @@ export const projects: Project[] = [
     name: "SpectraDrift",
     sub: "Detecting the shift before it matters.",
     date: "Sep – Oct 2026",
+    line: "It learns how a healthy process behaves, then flags the moment the sensors drift. Amber is where the fault begins.",
+    fact: "200 of 200 fault runs flagged, at a median of 17 steps.",
+    image: { src: "/projects/spectradrift.jpg", width: 1200, height: 927, alt: "SpectraDrift scores over time for a normal run and two fault runs, with the flagged stretch shaded." },
     desc: "A self-supervised drift-detection pipeline for multivariate industrial sensor time-series. Combines a normal-only PCA reconstruction scorer with a rolling Kolmogorov–Smirnov distribution-shift statistic. Packaged with a CLI, 80 unit tests, and checksum-verified dataset provenance for reproducibility.",
     tags: ["Python", "PCA", "Time-series", "Statistical Testing"],
     gh: "https://github.com/CR1502/SpectraDrift",
@@ -138,6 +159,9 @@ export const projects: Project[] = [
     name: "KubeServe",
     sub: "Small model. Serious serving.",
     date: "Sep – Oct 2026",
+    line: "A small language model on Kubernetes, answering 16 requests at once.",
+    fact: "8.4 times the throughput of a plain FastAPI server.",
+    image: { src: "/projects/kubeserve.jpg", width: 1200, height: 849, alt: "Benchmark charts comparing vLLM on Kubernetes with a plain FastAPI service as concurrent requests rise from 1 to 16." },
     desc: "Qwen2.5-0.5B-Instruct served through vLLM’s OpenAI-compatible API on a local Kubernetes cluster. CPU-based autoscaling and zero-downtime rolling updates bring deployment discipline to open-source LLM inference.",
     tags: ["Kubernetes", "vLLM", "Qwen2.5", "FastAPI"],
     gh: "https://github.com/CR1502/kubeserve",
@@ -168,6 +192,7 @@ export const projects: Project[] = [
     name: "AdaptAd",
     sub: "Two-Agent Adversarial Ad Decision System",
     date: "Jan – Apr 2026",
+    image: { src: "/projects/adaptad.jpg", width: 1200, height: 750, alt: "The AdaptAd dashboard, with its four decisions: show, swap, delay and suppress." },
     desc: "Pioneered a two-agent adversarial system (User Advocate vs. Advertiser Advocate) that dynamically shows, swaps, delays, or suppresses ads — reframing ad delivery as user-experience optimization rather than click maximization. Designed an 8-gene genetic algorithm evolving decision thresholds across generations using engagement and CTR distributions from MovieLens 25M and Avazu (40M rows). Shipped a FastAPI + React stack with multi-provider LLM fallback (Groq → Gemini → template) for decision explanations.",
     tags: [
       "FastAPI",
