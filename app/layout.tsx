@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, IBM_Plex_Mono } from "next/font/google";
+import { Inter, IBM_Plex_Mono, Mona_Sans } from "next/font/google";
 import "./globals.css";
 
 // SF Pro is the system face on Apple devices, but its licence bars serving it, so
@@ -18,6 +18,14 @@ const plexMono = IBM_Plex_Mono({
   variable: "--font-mono",
   display: "swap",
   preload: false,
+});
+
+// Headings and result figures, set wide. The one face the site brings with it.
+const mona = Mona_Sans({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-wide",
+  display: "swap",
 });
 
 const title = "Craig Roberts — AI Engineer";
@@ -54,7 +62,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${plexMono.variable}`}
+      className={`${inter.variable} ${plexMono.variable} ${mona.variable}`}
     >
       <head>
         {/* Decide motion before first paint so CSS and scenes agree and nothing

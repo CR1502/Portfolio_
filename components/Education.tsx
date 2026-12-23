@@ -7,32 +7,20 @@ export default function Education() {
       className="section panel"
       aria-labelledby="education-title"
     >
-      <div className="section-heading">
-        <div>
-          <p className="eyebrow">Academic background</p>
-          <h2 id="education-title">Education.</h2>
-        </div>
-      </div>
-      <div className="education-list">
+      <h2 id="education-title" className="sec-title">
+        Education
+      </h2>
+      <div className="degrees">
         {education.map((item) => (
-          <article className="education-entry" key={item.deg}>
-            <div className="education-dates">
-              <p>{item.meta[0]}</p>
-              <p>{item.meta[1]}</p>
-            </div>
-            <div className="education-details">
-              <h3>{item.deg}</h3>
-              <p className="education-school">{item.school}</p>
-              <p className="education-grade">
-                GPA <span>{item.gpa}</span>
-              </p>
-              <details className="education-coursework">
-                <summary>
-                  Coursework <span aria-hidden="true">＋</span>
-                </summary>
-                <p>{item.courses}</p>
-              </details>
-            </div>
+          <article key={item.deg}>
+            <h3>{item.deg}</h3>
+            <p>{item.school}</p>
+            <p className="role-when">{item.meta.join(", ")}</p>
+            <p className="degree-gpa">
+              <strong>{item.gpa.split("/")[0]}</strong> GPA out of{" "}
+              {item.gpa.split("/")[1]}
+            </p>
+            <p className="degree-courses">{item.courses}</p>
           </article>
         ))}
       </div>

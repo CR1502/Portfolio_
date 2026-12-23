@@ -10,6 +10,8 @@ export interface Project {
   note?: string;
   demo?: string;
   model?: string;
+  /** Headline result for the project index; falls back to the first metric. */
+  result?: string;
 }
 
 export interface SkillGroup {
@@ -23,6 +25,8 @@ export interface ExperienceItem {
   role: string;
   loc: string;
   details: string[];
+  /** Larger roles are grouped by system, each led by one figure. */
+  work?: { title: string; figure: string; label: string; points: string[] }[];
 }
 
 export interface EducationItem {
@@ -127,6 +131,7 @@ export const projects: Project[] = [
       { value: "1.54%", label: "False-positive rate" },
     ],
     note: "Tennessee Eastman Process · all 20 fault types. Runs flagged post-onset; false-positive rate measured on held-out normal data.",
+    result: "200/200 fault runs flagged",
   },
   {
     num: "kube",
@@ -142,6 +147,7 @@ export const projects: Project[] = [
       { value: "16", label: "Concurrent requests" },
     ],
     note: "CPU-only, single-node benchmark against a plain FastAPI baseline. Results reflect this local setup, not a distributed or GPU deployment.",
+    result: "8.4× throughput over plain FastAPI",
   },
   {
     num: "aeo",
@@ -155,6 +161,7 @@ export const projects: Project[] = [
       { value: "8", label: "API endpoints" },
       { value: "4", label: "Evaluation dimensions" },
     ],
+    result: "Scores every draft before publication",
   },
   {
     num: "01",
@@ -172,6 +179,7 @@ export const projects: Project[] = [
     ],
     gh: "https://github.com/ArzooMJ/AdaptAd",
     demo: "https://adaptad.onrender.com/",
+    result: "Shows, swaps, delays, or suppresses each ad",
   },
   {
     num: "02",
@@ -182,6 +190,7 @@ export const projects: Project[] = [
     tags: ["Sentence-BERT", "FLAN-T5", "Streamlit", "NLP", "Classification"],
     gh: "https://github.com/CR1502/CandidateRecommender",
     demo: "https://candidaterecommender.streamlit.app/",
+    result: "89% precision@5",
   },
   {
     num: "03",
@@ -192,6 +201,7 @@ export const projects: Project[] = [
     tags: ["RAG", "Reddit API", "Google Places", "AWS S3", "Streamlit"],
     gh: "https://github.com/CR1502/NomadAI",
     demo: "https://nomadai.streamlit.app/",
+    result: "2,400+ discussions, 25 destinations",
   },
   {
     num: "04",
@@ -208,6 +218,7 @@ export const projects: Project[] = [
       "Computer Vision",
     ],
     gh: "https://github.com/CR1502/gesture_instrument",
+    result: "Two instruments played by hand gesture",
   },
   {
     num: "05",
@@ -217,6 +228,7 @@ export const projects: Project[] = [
     desc: "Hybrid classification system combining BERT-based contextual embeddings with bagging ensemble methods, resulting in 5.2% improvement in factual claim detection. Flexible NLP pipeline leveraging LLM fine-tuning and LangChain integration with 78.4% test accuracy.",
     tags: ["BERT", "LangChain", "TF-IDF", "Ensemble", "PyTorch"],
     gh: "https://github.com/CR1502/NLP-Project",
+    result: "78.4% test accuracy",
   },
   {
     num: "06",
@@ -232,6 +244,7 @@ export const projects: Project[] = [
       "TensorBoard",
     ],
     gh: "https://github.com/Airport237/Chest-X-R-AI",
+    result: "38.1% micro-F1 across 14 diseases",
   },
   {
     num: "07",
@@ -241,6 +254,7 @@ export const projects: Project[] = [
     desc: "CNN-based real-time gaze estimation trained on MPIIFaceGaze dataset with sub-0.5s response times, outperforming traditional tracking by 25% in latency. Data augmentation pipelines increasing training diversity by 30% and lowering MAE by 10.4%.",
     tags: ["CNN", "OpenCV", "NumPy", "Pandas", "Real-time"],
     gh: "https://github.com/CR1502/PiGaze",
+    result: "Under 0.5s response time",
   },
   {
     num: "08",
@@ -250,6 +264,7 @@ export const projects: Project[] = [
     desc: "System converting 10+ categories of sound input into dynamic, stylized images using custom CNN layers. Real-time audio capture with neural rendering enabling 95% fidelity in waveform-to-visual mapping.",
     tags: ["Python", "OpenCV", "CNN", "Signal Processing"],
     gh: "https://github.com/CR1502/tech-titans",
+    result: "10+ kinds of sound turned into images",
   },
   {
     num: "09",
@@ -259,6 +274,7 @@ export const projects: Project[] = [
     desc: "Artificial neural network trained on 2.1GB dataset to forecast irrigation needs with 70% accuracy. Interfaced with physical IoT sensors for real-time crop and weather metrics enabling automated water scheduling.",
     tags: ["TensorFlow", "ANN", "IoT", "Smart Agriculture"],
     gh: "https://github.com/CR1502/Smart-Irrigation",
+    result: "70% forecast accuracy",
   },
 ];
 
@@ -269,7 +285,7 @@ export const skills: SkillGroup[] = [
   },
   {
     t: "Machine Learning",
-    items: ["Scikit-learn", "TensorFlow", "PyTorch", "Keras", "HuggingFace"],
+    items: ["Scikit-learn", "TensorFlow", "PyTorch", "Keras", "HuggingFace", "MLX"],
   },
   {
     t: "Deep Learning",
@@ -280,6 +296,7 @@ export const skills: SkillGroup[] = [
       "Sequence Models",
       "Generative Models",
       "LLMs",
+      "LoRA",
     ],
   },
   {
@@ -308,6 +325,7 @@ export const skills: SkillGroup[] = [
       "Kubernetes",
       "vLLM",
       "Ollama",
+      "Modal",
       "FastAPI",
       "Docker",
       "Jenkins",
@@ -328,12 +346,43 @@ export const experience: ExperienceItem[] = [
     company: "Staples",
     role: "AI Engineer Co-op",
     loc: "Framingham, MA",
-    details: [
-      "Architected a 5-agent document-extraction system on Databricks Model Serving where an LLM supervisor classifies intent and routes cases to specialized agents run concurrently with asyncio, supporting 14 business action types across five domains.",
-      "Engineered deterministic Pydantic validation over LLM output with bulk-request detection, enforcing mandatory fields and controlled values to return a stable, schema-validated JSON contract; shipped through Azure DevOps CI/CD across isolated dev, QA, and prod Unity Catalog environments.",
-      "Built a constrained RAG assistant for customer-service reps on Databricks Apps, grounding answers in approved knowledge articles through hybrid lexical and vector retrieval over Azure AI Search with Azure OpenAI embeddings and a GPT-4o-mini endpoint.",
-      "Implemented a deterministic guardrail and answer-normalization layer with server-side entitlement filtering across 30 article groups, plus a 9-scorer offline evaluation framework measuring citation accuracy, refusal, and latency over a labeled dataset.",
-      "Designed a multi-engine document-extraction service normalizing Docling, Kreuzberg, and a Gemma 3 12B vision model into one validated schema, achieving 90% extraction accuracy at 0.05s average latency across 15+ file formats via a quality-gated fallback chain.",
+    details: [],
+    work: [
+      {
+        title: "Document-extraction agents",
+        figure: "5 agents",
+        label: "covering 14 business action types",
+        points: [
+          "Architected a 5-agent document-extraction system on Databricks Model Serving where an LLM supervisor classifies intent and routes cases to specialized agents run concurrently with asyncio, supporting 14 business action types across five domains.",
+          "Engineered deterministic Pydantic validation over LLM output with bulk-request detection, enforcing mandatory fields and controlled values to return a stable, schema-validated JSON contract; shipped through Azure DevOps CI/CD across isolated dev, QA, and prod Unity Catalog environments.",
+        ],
+      },
+      {
+        title: "Customer-service assistant",
+        figure: "9 scorers",
+        label: "testing citations, refusals, and latency",
+        points: [
+          "Built a constrained RAG assistant for customer-service reps on Databricks Apps, grounding answers in approved knowledge articles through hybrid lexical and vector retrieval over Azure AI Search with Azure OpenAI embeddings and a GPT-4o-mini endpoint.",
+          "Implemented a deterministic guardrail and answer-normalization layer with server-side entitlement filtering across 30 article groups, plus a 9-scorer offline evaluation framework measuring citation accuracy, refusal, and latency over a labeled dataset.",
+        ],
+      },
+      {
+        title: "Multi-format extraction",
+        figure: "90% accuracy",
+        label: "at 0.05s average latency",
+        points: [
+          "Designed a multi-engine document-extraction service normalizing Docling, Kreuzberg, and a Gemma 3 12B vision model into one validated schema, achieving 90% extraction accuracy at 0.05s average latency across 15+ file formats via a quality-gated fallback chain.",
+        ],
+      },
+      {
+        title: "Production fixes",
+        figure: "~188K to ~1.7K",
+        label: "tokens per turn",
+        points: [
+          "Built and maintained a production RAG knowledge assistant over 8,000+ internal articles, then fixed a context-window bug that cut token usage per turn from about 188K to about 1.7K.",
+          "Root-caused a dev/QA library mismatch, fixed null trace attribution affecting about 42% of MLflow traces, and resolved a deploy cap with an asynchronous polling fix.",
+        ],
+      },
     ],
   },
   {

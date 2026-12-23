@@ -25,11 +25,10 @@
 
 @import "./styles/sticky-projects.css";
 
-@import "./styles/skills-wheel.css";
-
 @import "./styles/brain-refinement.css";
 
 @import "./styles/panels.css";
 
 @import "./styles/dock.css";
 @import "./styles/motion-toggle.css";
+@import "./styles/sections.css";

@@ -2,32 +2,31 @@ import PointCloudBrain from "./PointCloudBrain";
 
 export default function Hero() {
   return (
-    <section className="scene-hero" id="home" aria-labelledby="hero-title">
-      <div className="hero hero-cinematic hero-soffit">
-        <p className="hero-identity">
-          <strong>Craig Lionel Roberts</strong>
-          <span>AI Engineer</span>
+    <section className="opening" id="home" aria-labelledby="hero-title">
+      <div className="opening-copy">
+        <h1 id="hero-title">Intelligence, engineered for the real world.</h1>
+        <p className="opening-lead">
+          I build the systems around the model: retrieval, agents, evaluation,
+          and infrastructure, connected with care and built to ship.
         </p>
-        <div className="hero-main">
-        <div className="hero-scene">
-          <h1 id="hero-title">
-            Intelligence,<em>engineered</em>
-            <span>for the real world.</span>
-          </h1>
-          <p className="hero-context eyebrow">Context becomes evidence.</p>
+        <div className="opening-actions">
+          <a className="button primary" href="#projects">
+            See the projects
+          </a>
+          <a
+            className="button quiet"
+            href="/Craig_Roberts.pdf"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Read my résumé
+          </a>
         </div>
-        <PointCloudBrain />
-        </div>
-        <div className="cinematic-hero-footer">
-          <p className="hero-description">
-            I build the systems around the model. Retrieval, agents, evaluation,
-            and infrastructure — connected with care, built to ship.
-          </p>
-        </div>
-        <p className="hero-location">
-          Boston, MA <span>/</span> MS in AI · Northeastern ’26
+        <p className="opening-facts">
+          MS in AI, Northeastern University, 2026. Based in Boston.
         </p>
       </div>
+      <PointCloudBrain />
     </section>
   );
 }

@@ -16,7 +16,7 @@
   opacity: 1;
 }
 body {
-  background: #2a2436;
+  background: var(--ink-900);
 }
 .nav-links {
   background: #211c2ceb;

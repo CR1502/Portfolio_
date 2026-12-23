@@ -161,8 +161,14 @@ export default function Nav() {
     <>
       <header className="nav-wrap">
         <div className="nav">
-          <a className="brand" href="#home" aria-label="cr. — Craig Roberts, home">
-            cr<span>.</span>
+          <a className="masthead" href="#home" aria-label="Craig Lionel Roberts, AI Engineer, home">
+            <span className="masthead-mark" aria-hidden="true">
+              cr<i>.</i>
+            </span>
+            <span>
+              <strong>Craig Lionel Roberts</strong>
+              AI Engineer
+            </span>
           </a>
           <MotionToggle />
         </div>

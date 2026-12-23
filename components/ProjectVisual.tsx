@@ -1,6 +1,7 @@
 const labels: Record<string, string> = {
   groundwork: "Note sentences checked one by one against a source record",
   pipedream: "Game frames dreamed forward, each looser than the last",
+  agentforge: "A router sending work to three specialist agents that share one memory",
   lensrag: "Images and text linked through a shared embedding space",
   "04": "Hand gestures becoming musical notes",
   "05": "Evidence checked through a text classifier",
@@ -156,6 +157,69 @@ export default function ProjectVisual({ project }: { project: string }) {
                 strokeOpacity=".8"
                 strokeWidth="2"
               />
+            ))}
+          </g>
+        ) : project === "agentforge" ? (
+          <g>
+            {[64, 140, 216].map((y, i) => (
+              <g key={y}>
+                <path
+                  d={`M214 140C274 140 270 ${y} 330 ${y}`}
+                  stroke={i === 1 ? "var(--amber)" : "var(--cyan)"}
+                  strokeOpacity={i === 1 ? 1 : 0.4}
+                  strokeWidth="2"
+                />
+                <path
+                  d={`M418 ${y}C462 ${y} 452 140 494 140`}
+                  stroke="var(--cyan)"
+                  strokeOpacity=".3"
+                  strokeDasharray="3 7"
+                  strokeWidth="2"
+                />
+                <rect
+                  x="330"
+                  y={y - 27}
+                  width="88"
+                  height="54"
+                  rx="17"
+                  fill={`url(#${i === 1 ? warm : metal})`}
+                  stroke="var(--art-light)"
+                  strokeOpacity=".45"
+                />
+                <circle cx="359" cy={y - 2} r="4.5" fill="var(--ink-900)" />
+                <circle cx="389" cy={y - 2} r="4.5" fill="var(--ink-900)" />
+              </g>
+            ))}
+            <path
+              d="M164 86 218 140 164 194 110 140Z"
+              fill={`url(#${metal})`}
+              stroke="var(--art-light)"
+              strokeOpacity=".55"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M142 140h40m-13-12 13 12-13 12"
+              stroke="var(--text)"
+              strokeWidth="3"
+            />
+            {[166, 140, 114].map((y) => (
+              <g key={y}>
+                <path
+                  d={`M494 ${y - 10}v20c0 9 56 9 56 0v-20`}
+                  fill={`url(#${metal})`}
+                  stroke="var(--cyan)"
+                  strokeOpacity=".4"
+                />
+                <ellipse
+                  cx="522"
+                  cy={y - 10}
+                  rx="28"
+                  ry="9"
+                  fill="var(--art-mid)"
+                  stroke="var(--art-light)"
+                  strokeOpacity=".5"
+                />
+              </g>
             ))}
           </g>
         ) : project === "lensrag" ? (

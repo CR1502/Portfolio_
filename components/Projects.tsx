@@ -6,66 +6,28 @@ import { reducedMotion } from "@/lib/motion";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import ProjectVisual from "./ProjectVisual";
 import { projects, type Project } from "@/lib/data";
-/** The newest projects play as the sticky sequence; the rest hang below as static posters. */
+/** The newest projects play as the sticky sequence; the rest sit in the index below. */
 const featured = projects.slice(0, 4);
 const archive = projects.slice(4);
-function CardBody({ project, index, artReady, onOpen }: {
+function OpenButton({ project, onOpen }: {
   project: Project;
-  index: number;
-  artReady: boolean;
   onOpen: (project: Project, button: HTMLButtonElement) => void;
 }) {
   return (
-    <>
-      <div className="orbit-art">
-        {artReady && <ProjectVisual project={project.num} />}
-        <span className="orbit-number">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-        <span className="orbit-open-icon" aria-hidden="true">
-          ↗
-        </span>
-      </div>
-      <div className="orbit-copy">
-        <p className="orbit-date">{project.date}</p>
-        <h3 id={`project-${project.num}`}>{project.name}</h3>
-        <p className="orbit-sub">{project.sub}</p>
-        <p className="orbit-tags">{project.tags.slice(0, 3).join(" / ")}</p>
-        <span className="orbit-read">
-          View project <span aria-hidden="true">↗</span>
-        </span>
-      </div>
-      <button
-        className="project-open orbit-card-open"
-        aria-labelledby={`project-${project.num}`}
-        aria-haspopup="dialog"
-        onClick={(event) => onOpen(project, event.currentTarget)}
-      >
-        <span className="sr-only">Open project notes</span>
-      </button>
-    </>
+    <button
+      className="project-open orbit-card-open"
+      aria-labelledby={`project-${project.num}`}
+      aria-haspopup="dialog"
+      onClick={(event) => onOpen(project, event.currentTarget)}
+    >
+      <span className="sr-only">Open project notes</span>
+    </button>
   );
 }
 export default function Projects() {
   const dialog = useRef<HTMLDialogElement>(null),
-    opener = useRef<HTMLButtonElement | null>(null),
+    opener = useRef<HTMLElement | null>(null),
     stage = useRef<HTMLDivElement>(null);
-  const [artReady, setArtReady] = useState(false);
-  useEffect(() => {
-    const element = stage.current;
-    if (!element) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setArtReady(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "900px" },
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
   const [selected, setSelected] = useState<Project | null>(null);
   const [front, setFront] = useState(0);
   useEffect(() => {
@@ -76,9 +38,9 @@ export default function Projects() {
     let reduced = preference.matches;
     const update = () => {
       frame = 0;
-      const largeType = parseFloat(getComputedStyle(document.documentElement).fontSize) > 20;
-      const flat = reduced || largeType || window.innerHeight < 700;
       const steps = Array.from(host.querySelectorAll<HTMLElement>(".sticky-project-step"));
+      // The stylesheet decides when cards pin; follow it rather than repeat its conditions.
+      const flat = reduced || getComputedStyle(steps[0]).position !== "sticky";
       const progress = Math.max(0, Math.min(1, -host.getBoundingClientRect().top / Math.max(1, host.offsetHeight - innerHeight)));
       let foremost = 0;
       steps.forEach((step, index) => {
@@ -120,9 +82,24 @@ export default function Projects() {
       opener.current?.focus({ preventScroll: true });
     };
   }, [selected]);
-  const open = (project: Project, button: HTMLButtonElement) => {
+  const open = (project: Project, button: HTMLElement | null) => {
     opener.current = button;
     setSelected(project);
+    history.replaceState(history.state, "", `#project-${project.num}`);
+  };
+  // Every project has its own link: /#project-groundwork opens straight to its notes.
+  useEffect(() => {
+    const follow = () => {
+      const project = projects.find((p) => `#project-${p.num}` === location.hash);
+      if (project) open(project, document.activeElement as HTMLElement | null);
+    };
+    follow();
+    window.addEventListener("hashchange", follow);
+    return () => window.removeEventListener("hashchange", follow);
+  }, []);
+  const closed = () => {
+    setSelected(null);
+    history.replaceState(history.state, "", location.pathname + location.search);
   };
   return (
     <>
@@ -131,15 +108,10 @@ export default function Projects() {
         className="orbit-projects sticky-projects"
         aria-labelledby="projects-title"
       >
-        <div className="section-heading orbit-heading">
-          <div>
-            <p className="eyebrow">
-              Project archive · {projects.length} projects
-            </p>
-            <h2 id="projects-title">
-              Selected <em>projects.</em>
-            </h2>
-          </div>
+        <div className="projects-head">
+          <h2 id="projects-title" className="sec-title">
+            Selected projects
+          </h2>
         </div>
         <div ref={stage} className="sticky-project-stack" role="list" aria-label="Latest projects">
           {featured.map((p, i) => {
@@ -154,23 +126,64 @@ export default function Projects() {
                   className={`orbit-card sticky-project-card${front === i ? " is-active" : ""}`}
                   aria-current={front === i ? "true" : undefined}
                 >
-                  <CardBody project={p} index={i} artReady={artReady} onOpen={open} />
+                  <div className="orbit-art">
+                    <ProjectVisual project={p.num} />
+                  </div>
+                  <div className="orbit-copy">
+                    <p className="orbit-date">{p.date}</p>
+                    <h3 id={`project-${p.num}`}>{p.name}</h3>
+                    <p className="orbit-sub">{p.sub}</p>
+                    {p.metrics && (
+                      <dl className="card-figures">
+                        {p.metrics.map((m) => (
+                          <div key={m.label}>
+                            <dt>{m.label}</dt>
+                            <dd>{m.value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
+                    <p className="card-links">
+                      <span>Project notes</span>
+                      {p.demo && (
+                        <a href={p.demo} target="_blank" rel="noreferrer">
+                          Live demo<span className="sr-only"> of {p.name}</span>
+                        </a>
+                      )}
+                      {p.gh && (
+                        <a href={p.gh} target="_blank" rel="noreferrer">
+                          Code<span className="sr-only"> for {p.name}</span>
+                        </a>
+                      )}
+                    </p>
+                  </div>
+                  <OpenButton project={p} onOpen={open} />
                 </article>
               </div>
             );
           })}
         </div>
-        <div className="project-posters-wrap">
-          <h3 className="project-posters-title">
-            More projects <span>{archive.length}</span>
-          </h3>
-          <div className="project-posters" role="list" aria-label="More projects">
-            {archive.map((p, i) => (
-              <article className="orbit-card sticky-project-card project-poster" key={p.num} role="listitem">
-                <CardBody project={p} index={featured.length + i} artReady={artReady} onOpen={open} />
-              </article>
+        <div className="section panel index">
+          <h3 className="index-title">More projects</h3>
+          <ul>
+            {archive.map((p) => (
+              <li key={p.num}>
+                <div className="index-art">
+                  <ProjectVisual project={p.num} />
+                </div>
+                <div className="index-copy">
+                  <h4 id={`project-${p.num}`}>{p.name}</h4>
+                  <p>{p.sub}</p>
+                  <p className="index-result">{p.result}</p>
+                  <p className="role-when">
+                    {p.date}
+                    {p.demo && ", live demo"}
+                  </p>
+                </div>
+                <OpenButton project={p} onOpen={open} />
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
       <dialog
@@ -180,7 +193,7 @@ export default function Projects() {
         aria-labelledby="dialog-project-title"
         aria-describedby="dialog-project-description"
         onClose={(event) => {
-          if (!event.currentTarget.open) setSelected(null);
+          if (!event.currentTarget.open) closed();
         }}
         onKeyDown={(event) => {
           if (event.key !== "Tab") return;
@@ -231,7 +244,7 @@ export default function Projects() {
         {selected && (
           <>
             <div className="dialog-top">
-              <p className="eyebrow">Project notes · {selected.date}</p>
+              <p className="eyebrow">{selected.date}</p>
               <button
                 className="dialog-close neu"
                 aria-label="Close project"
