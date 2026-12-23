@@ -32,3 +32,6 @@ design_handoff_portfolio_editorial/
 # local AI tooling, skills, and working notes: never published
 .agents/
 *.md
+
+# personal notes, kept on this computer only
+private/
