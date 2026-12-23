@@ -1,4 +1,6 @@
 const labels: Record<string, string> = {
+  groundwork: "Note sentences checked one by one against a source record",
+  pipedream: "Game frames dreamed forward, each looser than the last",
   lensrag: "Images and text linked through a shared embedding space",
   "04": "Hand gestures becoming musical notes",
   "05": "Evidence checked through a text classifier",
@@ -41,7 +43,122 @@ export default function ProjectVisual({ project }: { project: string }) {
           </radialGradient>
         </defs>
         <ellipse cx="320" cy="160" rx="270" ry="120" fill={`url(#${glow})`} />
-        {project === "lensrag" ? (
+        {project === "groundwork" ? (
+          <g>
+            <path
+              d="M270 140C310 140 310 72 350 72"
+              stroke="var(--cyan)"
+              strokeOpacity=".6"
+              strokeWidth="2"
+            />
+            <path
+              d="M270 140H350"
+              stroke="var(--amber)"
+              strokeWidth="2"
+            />
+            <path
+              d="M270 140C310 140 310 208 350 208"
+              stroke="var(--cyan)"
+              strokeOpacity=".35"
+              strokeWidth="2"
+              strokeDasharray="3 8"
+            />
+            <rect
+              x="120"
+              y="40"
+              width="150"
+              height="200"
+              rx="17"
+              fill={`url(#${metal})`}
+              stroke="var(--cyan)"
+              strokeOpacity=".4"
+            />
+            {[0, 1, 2, 3, 4, 5].map((n) => (
+              <path
+                key={n}
+                d={`M145 ${76 + n * 26}h${n % 2 ? 74 : 100}`}
+                stroke="var(--text)"
+                strokeOpacity=".35"
+                strokeWidth="3"
+              />
+            ))}
+            {[
+              [72, "m-9 0 6 7 12-14"],
+              [140, "m-7-7 14 14m0-14-14 14"],
+              [208, "m-8 0h16"],
+            ].map(([y, mark]) => (
+              <g key={y} transform={`translate(350 ${y})`}>
+                <rect
+                  y="-25"
+                  width="176"
+                  height="50"
+                  rx="14"
+                  fill={`url(#${metal})`}
+                  stroke="var(--art-light)"
+                  strokeOpacity=".4"
+                />
+                <path
+                  d="M20-7h92M20 8h66"
+                  stroke="var(--text)"
+                  strokeOpacity=".4"
+                  strokeWidth="3"
+                />
+                <circle cx="146" r="17" fill={`url(#${warm})`} />
+                <path
+                  d={`M146 0${mark}`}
+                  stroke="var(--ink-900)"
+                  strokeWidth="3"
+                />
+              </g>
+            ))}
+          </g>
+        ) : project === "pipedream" ? (
+          <g>
+            {[0, 1, 2].map((i) => (
+              <g
+                key={i}
+                transform={`translate(${98 + i * 156} 62)`}
+                opacity={1 - i * 0.22}
+              >
+                <rect
+                  width="132"
+                  height="172"
+                  rx="17"
+                  fill={`url(#${metal})`}
+                  stroke="var(--cyan)"
+                  strokeOpacity=".45"
+                  strokeDasharray={i ? `${10 - i * 3} ${i * 4}` : undefined}
+                />
+                <path
+                  d={`M${84 - i * 8} 1v${46 + i * 14}h-6v14h38v-14h-6V1ZM${84 - i * 8} 171v-${46 - i * 14}h-6v-14h38v14h-6v${46 - i * 14}Z`}
+                  fill="var(--cyan)"
+                  fillOpacity=".28"
+                  stroke="var(--cyan)"
+                  strokeOpacity=".6"
+                />
+                <g transform={`translate(${38 + i * 4} ${82 + i * 12})`}>
+                  <path d="m11-4 12 5-12 5Z" fill="var(--warm-light)" />
+                  <circle r="13" fill={`url(#${warm})`} />
+                  <circle cx="5" cy="-4" r="2.4" fill="var(--ink-900)" />
+                  <path
+                    d="M-9 2q6 7 11 0"
+                    stroke="var(--ink-900)"
+                    strokeWidth="2"
+                  />
+                </g>
+              </g>
+            ))}
+            {[0, 1].map((i) => (
+              <path
+                key={i}
+                d={`M${172 + i * 156} 50Q${242 + i * 156} 8 ${312 + i * 156} 50m-11-3 11 3 1-11`}
+                stroke="var(--amber)"
+                strokeOpacity=".8"
+                strokeWidth="2"
+              />
+            ))}
+          </g>
+        ) : project === "lensrag" ? (
           <g>
             {[44, 112, 180].map((y) => (
               <g key={`link-${y}`}>

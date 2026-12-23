@@ -284,6 +284,16 @@ export default function Projects() {
                   Live demo ↗
                 </a>
               )}
+              {selected.model && (
+                <a
+                  className="button neu"
+                  href={selected.model}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Model on Hugging Face ↗
+                </a>
+              )}
             </div>
           </>
         )}

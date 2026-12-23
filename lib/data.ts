@@ -9,6 +9,7 @@ export interface Project {
   metrics?: { value: string; label: string }[];
   note?: string;
   demo?: string;
+  model?: string;
 }
 
 export interface SkillGroup {
@@ -33,6 +34,55 @@ export interface EducationItem {
 }
 
 export const projects: Project[] = [
+  {
+    num: "groundwork",
+    name: "Groundwork",
+    sub: "Every sentence, checked against its source.",
+    date: "Nov – Dec 2026",
+    desc: "A local, fine-tuned small language model that checks whether an AI-written clinical note is supported by its source. Gemma 4 12B (via Ollama) drafts a note from a synthetic patient history, and a LoRA-fine-tuned Qwen3-1.7B verifier labels each sentence as supported, contradicted, or unsupported. A synthetic data generator produced 4,400 notes from 1,100 patient histories, with patient-disjoint train/test splits. Deployed via FastAPI (local Mac/MLX) and Modal (cloud GPU), with SHA-256 weight checks, rate limiting, and output schema validation. Supports TXT, DOCX, and PDF import.",
+    tags: [
+      "Python",
+      "MLX",
+      "LoRA",
+      "PyTorch",
+      "FastAPI",
+      "Modal",
+      "Qwen3-1.7B",
+      "Ollama",
+    ],
+    gh: "https://github.com/CR1502/Groundwork",
+    demo: "https://cr1502--groundwork.us-east.modal.run/",
+    model: "https://huggingface.co/CR1502/Groundwork-Qwen3-1.7B-MLX-LoRA",
+    metrics: [
+      { value: "310/400", label: "Test notes fully correct" },
+      { value: "97.70%", label: "Binary claim F1" },
+      { value: "0/400", label: "Out-of-distribution notes" },
+    ],
+    note: "Synthetic data only, with no claim of clinical validation. The supervised LoRA model got 77.5% of test notes fully correct; claim F1 covers the scorable replies only. It did not generalize: all five configurations scored 0/400 on an out-of-distribution set. A DPO comparison run regressed to 23.75% fully correct because of invalid JSON and schema failures.",
+  },
+  {
+    num: "pipedream",
+    name: "PipeDream",
+    sub: "A world model that dreams Flappy Bird. Built with Jason Zou.",
+    date: "Dec 2026",
+    desc: "Rebuilds the vision (conv VAE) and memory (MDN-RNN) components of World Models for Flappy Bird, with no controller. The pipeline has 5 stages: data collection, a 1.8M-parameter VAE compressing 64×64 frames 384× into 32-D latents, latent encoding, a 381K-parameter MDN-RNN, and temperature-controlled dream generation. An interactive demo site pairs a clickable model diagram with all 9 dreams playing in sync. Built with Jason Zou for CS 7150 Deep Learning at Northeastern.",
+    tags: [
+      "Python",
+      "PyTorch",
+      "NumPy",
+      "Gymnasium",
+      "HTML/CSS/JavaScript (Canvas)",
+      "GitHub Pages",
+    ],
+    gh: "https://github.com/CR1502/PipeDream",
+    demo: "https://cr1502.github.io/PipeDream",
+    metrics: [
+      { value: "384×", label: "Frame compression" },
+      { value: "+90%", label: "Frame-to-frame change at temperature 5" },
+      { value: "11/32", label: "Active latent dimensions" },
+    ],
+    note: "Temperature sweep: 9 temperatures from 0 to 5, 2,700 dreamed frames. Frame-to-frame change rose 22% by temperature 2 and 90% at temperature 5, while pixel variance stayed within 3%, so pixel variance can’t detect when a dream breaks down. Lowering the VAE KL weight from 0.5 to 0.1 raised active latent dimensions from 9 to 11 of 32.",
+  },
   {
     num: "lensrag",
     name: "LensRAG",
