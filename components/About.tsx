@@ -18,8 +18,8 @@ export default function About() {
         </div>
         <div className="about-copy">
           <p>
-            I’m Craig, an AI engineer based in Boston and an MS in Artificial
-            Intelligence student at Northeastern University.
+            I’m Craig, an AI engineer based in Boston with an MS in Artificial
+            Intelligence from Northeastern University.
           </p>
           <p>
             At Staples, I worked on multi-agent document extraction, retrieval

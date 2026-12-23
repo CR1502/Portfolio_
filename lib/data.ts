@@ -384,7 +384,7 @@ export const education: EducationItem[] = [
     deg: "MS in Artificial Intelligence",
     school: "Northeastern University — Khoury College",
     meta: ["Sep 2024 – Dec 2026", "Boston, MA"],
-    gpa: "3.81/4.0",
+    gpa: "3.833/4.0",
     courses:
       "AI Capstone, Linear Algebra & Probability, Applied Programming for AI, Machine Learning, NLP, Algorithms, Foundations of AI",
   },
